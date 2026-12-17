@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analyse SportsCode</title>
+<meta name="description" content="Nettoyage et analyse des exports XML SportsCode (football) : statistiques, tendances et anomalies, calculées dans votre navigateur.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e3d7e'/%3E%3Cpath d='M7 22l6-7 5 4 7-9' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="barre">
+  <div class="barre-haut">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M7 22l6-7 5 4 7-9" fill="none" stroke="var(--surface)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Analyse SportsCode
+    </div>
+    <span id="resume-donnees" class="muted"></span>
+    <div class="actions">
+      <label class="btn principal" for="fichiers">Charger des XML</label>
+      <input id="fichiers" type="file" accept=".xml,text/xml" multiple hidden>
+      <button class="btn" id="btn-exemples">Essayer avec des exemples</button>
+      <button class="btn" id="btn-csv" disabled>Exporter CSV propre</button>
+      <button class="btn" id="btn-theme" title="Changer de thème" aria-label="Changer de thème">◐</button>
+    </div>
+  </div>
+  <nav class="onglets" id="onglets" role="tablist" hidden>
+    <button role="tab" data-onglet="synthese" aria-selected="true">Synthèse</button>
+    <button role="tab" data-onglet="alertes">Anomalies <span class="compte" id="nb-alertes"></span></button>
+    <button role="tab" data-onglet="tendances">Tendances <span class="compte" id="nb-tendances"></span></button>
+    <button role="tab" data-onglet="matchs">Match par match</button>
+    <button role="tab" data-onglet="joueurs">Joueurs</button>
+    <button role="tab" data-onglet="nettoyage">Nettoyage <span class="compte" id="nb-corrections"></span></button>
+  </nav>
+</header>
+
+<main>
+  <section id="accueil">
+    <div class="depot" id="depot">
+      <h1>Déposez vos exports XML SportsCode</h1>
+      <p class="muted">Un fichier par match (Fichier › Exporter › Édition XML dans SportsCode). Glissez-les ici ou utilisez le bouton.
+        Les fichiers restent sur votre ordinateur : tout est calculé dans le navigateur, rien n'est envoyé sur Internet.</p>
+      <p class="muted">Astuce : nommez vos fichiers <code>J08_2026-10-18_vs_Adversaire.xml</code> pour que la journée, la date et l'adversaire soient reconnus.</p>
+      <div class="actions">
+        <label class="btn principal" for="fichiers">Choisir des fichiers</label>
+        <button class="btn" id="btn-exemples-2">Voir avec 8 matchs d'exemple</button>
+      </div>
+      <p id="erreur" style="color:var(--critical-text)"></p>
+    </div>
+    <div class="etapes">
+      <div><b>1. Nettoyage</b><span class="muted">Fautes de frappe dans les codes et labels, doublons, temps incohérents, mi-temps, minute de jeu.</span></div>
+      <div><b>2. Statistiques</b><span class="muted">Chaque code et label, match par match, par mi-temps, par tranche de 15 min et par joueur.</span></div>
+      <div><b>3. Tendances</b><span class="muted">Ce qui progresse ou se dégrade sur la saison, avec un test statistique pour écarter le hasard.</span></div>
+      <div><b>4. Anomalies</b><span class="muted">Matchs atypiques, pics pendant un match, oublis de codage, boutons restés enfoncés.</span></div>
+    </div>
+  </section>
+
+  <section class="panneau" id="p-synthese"></section>
+  <section class="panneau" id="p-alertes"></section>
+  <section class="panneau" id="p-tendances"></section>
+  <section class="panneau" id="p-matchs"></section>
+  <section class="panneau" id="p-joueurs"></section>
+  <section class="panneau" id="p-nettoyage"></section>
+</main>
+<footer>Analyse SportsCode · calcul local dans le navigateur · aucune donnée envoyée</footer>
+<div id="infobulle" role="tooltip"></div>
+
+<script src="js/xml.js"></script>
+<script src="js/lecteur.js"></script>
+<script src="js/nettoyage.js"></script>
+<script src="js/analyse.js"></script>
+<script src="js/graphiques.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
